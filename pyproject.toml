@@ -1,0 +1,27 @@
+[tool.poetry]
+name = "data-compliance-engine"
+version = "0.1.0"
+description = "Config-driven data integrity and cleanup engine for mock CRM records"
+authors = ["Jeremy Gunderson"]
+readme = "README.md"
+packages = [{ include = "data_compliance_engine", from = "src" }]
+include = [
+  "src/data_compliance_engine/templates/*.html",
+  "src/data_compliance_engine/static/*.css",
+]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<4.0"
+fastapi = ">=0.115"
+jinja2 = ">=3.1"
+uvicorn = ">=0.30"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0"
+
+[tool.poetry.scripts]
+dce = "data_compliance_engine.cli:main"
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"

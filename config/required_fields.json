@@ -1,0 +1,8 @@
+{
+  "required_fields_by_stage": {
+    "Lead": ["company_name", "owner_email"],
+    "Qualified": ["company_name", "owner_email", "close_date", "contract_value"],
+    "Proposal": ["company_name", "owner_email", "close_date", "contract_value", "legal_approval"],
+    "Customer": ["company_name", "owner_email", "close_date", "contract_value", "legal_approval", "data_privacy_signed"]
+  }
+}

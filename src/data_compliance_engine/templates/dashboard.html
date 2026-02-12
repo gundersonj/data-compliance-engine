@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Data Integrity Dashboard</title>
+    <link rel="stylesheet" href="/static/dashboard.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">Data Ownership Portfolio</p>
+        <h1>Data Integrity & Compliance Engine</h1>
+        <p class="lede">
+          Config-driven enforcement that maps required CRM fields to deal stage, surfaces violations, and quantifies cleanup impact.
+        </p>
+      </section>
+
+      <section class="kpi-grid">
+        <article class="kpi-card">
+          <p>Total Records</p>
+          <h2>{{ report.total_records }}</h2>
+        </article>
+        <article class="kpi-card">
+          <p>Non-Compliant</p>
+          <h2>{{ report.total_non_compliant_records }}</h2>
+        </article>
+        <article class="kpi-card good">
+          <p>Overall Compliance</p>
+          <h2>{{ report.overall_compliance_percent }}%</h2>
+        </article>
+        <article class="kpi-card">
+          <p>Generated</p>
+          <h2>{{ report.generated_at[:19] }} UTC</h2>
+        </article>
+      </section>
+
+      <section class="panel-grid">
+        <article class="panel">
+          <h3>Stage Compliance</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Total</th>
+                  <th>Non-Compliant</th>
+                  <th>Compliance %</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in stage_rows %}
+                <tr>
+                  <td>{{ row.stage }}</td>
+                  <td>{{ row.total }}</td>
+                  <td>{{ row.non_compliant }}</td>
+                  <td>{{ row.compliance_percent }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3>Top Missing Fields</h3>
+          {% if top_missing_fields %}
+          <ul class="signal-list">
+            {% for field, count in top_missing_fields %}
+            <li>
+              <span class="field-name">{{ field }}</span>
+              <span class="pill">{{ count }} open items</span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p>No missing fields found.</p>
+          {% endif %}
+        </article>
+      </section>
+
+      <section class="panel">
+        <h3>Recent Violations</h3>
+        {% if recent_violations %}
+        <div class="violations-grid">
+          {% for item in recent_violations %}
+          <article class="violation-card">
+            <h4>#{{ item.id }} | {{ item.stage }}</h4>
+            <p class="company">{{ item.company_name or "Unknown Company" }}</p>
+            <p>Missing: {{ item.missing_fields | join(", ") }}</p>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p>All records are compliant.</p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
